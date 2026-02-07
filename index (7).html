@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Tiệc Tất Niên Tình Yêuuuuuu</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #b30000, #5a0000);
+  color: #fff8dc;
+  overflow-x: hidden;
+}
+
+/* ===== OVERLAY ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: #7a0000;
+  background-image: url("https://raw.githubusercontent.com/hanam22/CatchFish-YEP/main/assets/images/halem1.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.open-btn {
+  background: rgba(120, 200, 120, 0.25); /* xanh lá nhẹ */
+  border: 2px solid #ff9800;             /* viền cam */
+  color: #f5f5f5;                        /* chữ trắng rõ, dịu */
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.45); /* giúp chữ nổi, không chói */
+  box-shadow: 0 0 10px rgba(255,152,0,0.35);
+}
+
+.open-btn:hover {
+  background: rgba(120, 200, 120, 0.35);
+  transform: scale(1.05);
+}
+
+/* ===== LOGO SPLASH ===== */
+#logoSplash {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+#logoSplash img {
+  width: 220px;
+  animation: logoZoomOut 5s ease forwards;
+}
+
+@keyframes logoZoomOut {
+  0% { transform: scale(0.5); opacity: 0; }
+  70% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2); opacity: 1; }
+  200% { transform: scale(4); opacity: 0; }
+}
+
+/* ===== CARD ===== */
+.card {
+  max-width: 420px;
+  margin: 40px auto;
+  background: rgba(205,123,0,0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 22px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+  display: none;
+}
+
+.logo { width: 90px; margin-bottom: 10px; }
+h1 { color: #ffd700; }
+
+.highlight {
+  color: #ffdf6c;
+  font-weight: bold;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.yes {
+  background: linear-gradient(145deg, #ffd54f, #ffb300); /* vàng đẹp, có chiều sâu */
+  color: #ffffff;                                       /* chữ trắng rõ */
+  border: 2px solid #2ecc71;                             /* viền xanh lá */
+  font-weight: 700;
+  box-shadow:
+    0 6px 14px rgba(255, 193, 7, 0.45),
+    inset 0 0 8px rgba(255,255,255,0.25);
+}
+
+.yes:hover {
+  transform: scale(1.06);
+  box-shadow:
+    0 8px 18px rgba(255, 193, 7, 0.6),
+    inset 0 0 10px rgba(255,255,255,0.35);
+}
+
+.no {
+  background: rgba(200, 200, 200, 0.35); /* xám nhạt */
+  border: 2px solid #b0b0b0;            /* viền xám */
+  color: #ffffff;                       /* chữ trắng */
+  backdrop-filter: blur(4px);
+}
+
+
+/* ===== FALLING ITEMS ===== */
+.fall {
+  position: fixed;
+  top: -50px;
+  font-size: 30px;
+  animation: fall linear infinite;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ===== PEACH BLOSSOM FALL (ADD) ===== */
+.peach {
+  position: fixed;
+  top: -40px;
+  font-size: 26px;
+  pointer-events: none;
+  animation: peachFall linear infinite;
+  z-index: 2;
+}
+
+@keyframes peachFall {
+  0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ===== MUSIC BUTTON ===== */
+#musicBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  background: #ffd700;
+  display: none;
+}
+
+/* ===== MENU OVERLAY ===== */
+#menuOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10001;
+}
+
+.menu-box {
+  width: 90%;
+  max-width: 420px;
+  background: rgba(120,120,120,0.25); /* xám nhẹ */
+  border: 2px solid rgba(200,200,200,0.35);
+  border-radius: 20px;
+  padding: 24px;
+  color: #ffffff; /* chữ trắng rõ */
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+
+
+.menu-box h2 { color: #ffd912; margin-bottom: 16px; }
+
+.menu-list { text-align: left; line-height: 1.8; }
+
+.menu-close {
+  margin-top: 20px;
+  padding: 10px 24px;
+  border-radius: 14px;
+  border: 2px solid #ffd700;
+  background: transparent;
+  color: #ffd700;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" preload="auto" loop>
+  <source src="music/tet-dong-day.mp3" type="audio/mpeg">
+</audio>
+
+<div id="logoSplash">
+  <img src="https://raw.githubusercontent.com/hanam22/CatchFish-YEP/main/assets/images/Go123.jpg">
+</div>
+
+<div class="overlay" id="overlay">
+  <div style="text-align:center">
+    <p style="color:#c305ed; font-size:24px; margin-bottom:20px">
+      (Bấm mở thiệp đi)
+    </p>
+    <button class="open-btn" onclick="openInvite()">~~~🧧 Chạm vào đây nèee 🧧~~~</button>
+  </div>
+</div>
+
+<div class="card" id="card">
+  <img src="https://raw.githubusercontent.com/hanam22/CatchFish-YEP/main/assets/images/Logo-Batca.png" class="logo">
+  <h1>🧧 GIẤY TRIỆU TẬP 🧧</h1>
+
+  <p>Trân trọng kính mời</p>
+  <p class="highlight">Toàn thể anh/chị/em/chó/mèo Team bắt cá</p>
+
+  <p>🕒 <b>13h – 01/02/2026</b></p>
+  <p>📍 Kingdom101, Quận 10</p>
+
+  <p>👗 Dresscode: Mặc qq gì cũng được</p>
+  <p>Riêng ông Batra mặc gì kín đáo ko làm mọi người mắc ói</p>
+
+  <div class="buttons">
+    <button class="yes" onclick="respond('Lụmmmm')">🎉 Lụmmmm</button>
+    <button class="no" onclick="respond('Không tham gia')">🥲 Không tham gia</button>
+  </div>
+
+  <button class="open-btn" style="margin-top:16px" onclick="openMenu()">📜 Menu</button>
+  <p id="result"></p>
+</div>
+
+<button id="musicBtn" onclick="toggleMusic()">🔊</button>
+
+<div id="menuOverlay">
+  <div class="menu-box">
+    <h2>🍽 MENU TẤT NIÊN 🍽</h2>
+    <div class="menu-list">
+🐟 Cá tai tượng chiên xù
+<br>🐔 Chân gà – trứng non – râu bạch tuộc sốt Thái
+<br>🍲 Lẩu cua đồng
+<br>🥩 Má heo nướng + vú heo nướng
+<br>🥟 Chả giò
+<br>🍮 Rau câu dừa
+<br>🌸🍷 10 lít Rượu Hồng Quân
+    </div>
+    <button class="menu-close" onclick="closeMenu()">⬅ Quay lại</button>
+  </div>
+</div>
+
+<script>
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdxbXJFkTb7nuTUuGFKvKubZcHfkCIIT9fhytRbSo-nmudWrg/formResponse";
+const ENTRY_NAME = "entry.1538529867";
+const ENTRY_JOIN = "entry.355441364";
+
+function openInvite() {
+  overlay.style.display = "none";
+  logoSplash.style.display = "flex";
+
+  setTimeout(() => {
+    logoSplash.style.display = "none";
+    music.volume = 0;
+    music.play();
+
+    let v = 0;
+    const fade = setInterval(() => {
+      v += 0.05;
+      music.volume = Math.min(v, 1);
+      if (v >= 1) clearInterval(fade);
+    }, 200);
+
+    card.style.display = "block";
+    musicBtn.style.display = "block";
+    startFoodRain();
+    startPeachFall();
+  }, 2000);
+}
+
+function toggleMusic() {
+  music.paused ? music.play() : music.pause();
+}
+
+function respond(ans) {
+  let name = "";
+  if (ans === "Lụmmmm") {
+    name = prompt("Em tên gì em? 🧧");
+    if (!name) return alert("Chưa nhập tên cha ơi cha 😤");
+    result.innerText = "🎊 Oke bé " + name + " " + "ơiiii";
+  } else {
+    result.innerText = "Ông khỏiiiiii, nút này tui tạo ra chỉ để trưng thôi chứ éo có chuyện không đi nhé";
+  }
+
+  const data = new FormData();
+  data.append(ENTRY_NAME, name || "Không tham gia");
+  data.append(ENTRY_JOIN, ans);
+  fetch(FORM_URL, { method: "POST", mode: "no-cors", body: data });
+}
+
+function openMenu() {
+  menuOverlay.style.display = "flex";
+}
+function closeMenu() {
+  menuOverlay.style.display = "none";
+}
+
+function startFoodRain() {
+  const items = ["🍺","🍗","🧧"];
+  setInterval(() => {
+    const el = document.createElement("div");
+    el.className = "fall";
+    el.innerText = items[Math.floor(Math.random()*items.length)];
+    el.style.left = Math.random()*100 + "vw";
+    el.style.animationDuration = (5 + Math.random()*5) + "s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),10000);
+  },600);
+}
+
+/* ===== PEACH BLOSSOM FALL ===== */
+function startPeachFall() {
+  setInterval(() => {
+    const peach = document.createElement("div");
+    peach.className = "peach";
+    peach.innerText = "🌸";
+    peach.style.left = Math.random()*100 + "vw";
+    peach.style.animationDuration = (6 + Math.random()*6) + "s";
+    peach.style.fontSize = (20 + Math.random()*12) + "px";
+    document.body.appendChild(peach);
+    setTimeout(()=>peach.remove(),12000);
+  },700);
+}
+</script>
+
+</body>
+</html>
